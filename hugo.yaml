@@ -15,31 +15,41 @@ params:
   profileMode:
     enabled: true
     title: "Gragas Feng"
+    imageUrl: "/images/GragasFeng.png"
+    imageTitle: "Gragas Feng"
+    imageWidth: 150
+    imageHeight: 150
     subtitle: |
-      Master's student in Control Engineering at Zhejiang University.  
-      Interests: Large Language Models, AI Agents, and Embodied Intelligence.
-    buttons:
-      - name: Blog
-        url: "/blog/"
-      - name: Notes
-        url: "/notes/"
+      浙江大学 控制工程硕士研究生
+
+
+      记录学习和思考
+
+
+      **继续革命，永不投降**
+
 
   socialIcons:
     - name: github
       url: "https://github.com/GragasFeng"
+    - name: email
+      url: "gragas.feng@gmail.com"
 
 menu:
   main:
-    - name: Blog
+    - name: 📝 Blog
       url: "/blog/"
       weight: 10
-    - name: Notes
+    - name: 📚 Notes
       url: "/notes/"
       weight: 20
-    - name: Tags
+    - name: "📅 Log"
+      url: "/log/"
+      weight: 25
+    - name: 🏷️ Tags
       url: "/tags/"
       weight: 30
-    - name: Search
+    - name: 🔍 Search
       url: "/search/"
       weight: 40
 
@@ -52,3 +62,8 @@ outputs:
 caches:
   images:
     dir: ":cacheDir/images"
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
