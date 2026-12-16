@@ -225,21 +225,208 @@
 }
 
 
+
 /* ==================================================
-   08. 代码块与行内代码
+   08. Islands Dark 风格代码块
 ================================================== */
 
-.post-content pre {
-    font-size: 14px;
-    line-height: 1.65;
-    border-radius: 8px;
+/* 配色变量 */
+.post-content {
+    --code-block-bg: #1e1f22;
+    --islands-code-text: #bcbec4;
+    --islands-code-border: #393b40;
+    --islands-code-muted: #7a7e85;
 }
 
+/* 整体容器 */
+.post-content .highlight,
+.post-content > pre {
+    background: var(--code-block-bg) !important;
+    border: 1px solid var(--islands-code-border);
+    border-radius: 10px;
+    margin: 24px 0;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* 代码区域 */
+.post-content pre {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-x: auto;
+    tab-size: 4;
+}
+
+/* 代码字体 */
+.post-content pre code {
+    display: block;
+    padding: 16px 20px;
+    color: var(--islands-code-text);
+    background: transparent !important;
+
+    font-family:
+        "JetBrains Mono",
+        "SF Mono",
+        Menlo,
+        Consolas,
+        monospace;
+
+    font-size: 14px;
+    line-height: 1.65;
+    font-weight: 400;
+
+    white-space: pre;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+/* Chroma 代码区域 */
+.post-content .highlight pre.chroma code {
+    padding: 16px 0;
+}
+
+.post-content .chroma {
+    color: #bcbec4;
+    background: transparent !important;
+}
+
+/* 关键字：import、def、if、return */
+.post-content .chroma :is(
+    .k, .kc, .kd, .kn, .kp, .kr, .kt, .ow
+) {
+    color: #cf8e6d;
+    font-weight: normal;
+}
+
+/* 函数与方法 */
+.post-content .chroma :is(.nf, .fm) {
+    color: #56a8f5;
+}
+
+/* 类名、类型名 */
+.post-content .chroma :is(.nc, .nn) {
+    color: #bcbec4;
+}
+
+/* 变量、属性 */
+.post-content .chroma :is(
+    .n, .nv, .vc, .vg, .vi, .nx, .py, .na
+) {
+    color: #bcbec4;
+}
+
+/* 内置名称 */
+.post-content .chroma :is(.nb, .bp) {
+    color: #8888c6;
+}
+
+/* 装饰器 */
+.post-content .chroma .nd {
+    color: #bbb529;
+    font-weight: normal;
+}
+
+/* 字符串 */
+.post-content .chroma :is(
+    .s, .s1, .s2, .sa, .sb, .sc,
+    .sd, .sh, .si, .sx, .sr, .ss, .dl
+) {
+    color: #6aab73;
+}
+
+/* 转义字符 */
+.post-content .chroma .se {
+    color: #cf8e6d;
+}
+
+/* 数字 */
+.post-content .chroma :is(
+    .m, .mb, .mf, .mh, .mi, .il, .mo
+) {
+    color: #2aacb8;
+}
+
+/* 常量 */
+.post-content .chroma .no {
+    color: #c77dbb;
+}
+
+/* 注释 */
+.post-content .chroma :is(
+    .c, .ch, .cm, .c1, .cs, .cp, .cpf
+) {
+    color: #7a7e85;
+    font-style: italic;
+}
+
+/* 运算符与标点 */
+.post-content .chroma :is(.o, .p) {
+    color: #bcbec4;
+    font-weight: normal;
+}
+
+/* 错误标记 */
+.post-content .chroma .err {
+    color: #f75464;
+}
+
+/* 行号 */
+.post-content .chroma :is(.ln, .lnt) {
+    color: #686c73;
+    font-weight: normal;
+    user-select: none;
+    -webkit-user-select: none;
+    min-width: 2.8em;
+    padding-right: 12px;
+    text-align: right;
+}
+
+/* 高亮行 */
+.post-content .chroma .hl {
+    background: #26282e;
+}
+
+/* 选中文字 */
+.post-content pre ::selection,
+.post-content pre::selection {
+    background: #35516e;
+    color: #ffffff;
+}
+
+/* 复制代码按钮 */
+.post-content .copy-code {
+    color: #bcbec4;
+    background: #2b2d30;
+    border: 1px solid #393b40;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+.post-content .copy-code:hover {
+    background: #393b40;
+    color: #ffffff;
+}
+
+/* 行内代码：适配浅色与深色模式 */
 .post-content :not(pre) > code {
+    background: var(--code-bg);
+    color: var(--primary);
     padding: 2px 5px;
     border-radius: 4px;
+    font-family: "JetBrains Mono", Menlo, monospace;
     font-size: 0.88em;
 }
+
+/* 手机端代码块 */
+@media (max-width: 768px) {
+    .post-content pre code {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+}
+
 
 
 /* ==================================================

@@ -67,3 +67,10 @@ markup:
   goldmark:
     renderer:
       unsafe: true
+
+  highlight:
+    noClasses: false
+    lineNos: true
+    lineNumbersInTable: false
+    tabWidth: 4
+    codeFences: true
