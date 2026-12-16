@@ -1,0 +1,54 @@
+baseURL: "https://gragasfeng.github.io/"
+locale: "en-us"
+title: "Gragas Feng"
+theme: "PaperMod"
+timeZone: "Asia/Shanghai"
+enableRobotsTXT: true
+
+params:
+  defaultTheme: auto
+  ShowReadingTime: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowToc: true
+
+  profileMode:
+    enabled: true
+    title: "Gragas Feng"
+    subtitle: |
+      Master's student in Control Engineering at Zhejiang University.  
+      Interests: Large Language Models, AI Agents, and Embodied Intelligence.
+    buttons:
+      - name: Blog
+        url: "/blog/"
+      - name: Notes
+        url: "/notes/"
+
+  socialIcons:
+    - name: github
+      url: "https://github.com/GragasFeng"
+
+menu:
+  main:
+    - name: Blog
+      url: "/blog/"
+      weight: 10
+    - name: Notes
+      url: "/notes/"
+      weight: 20
+    - name: Tags
+      url: "/tags/"
+      weight: 30
+    - name: Search
+      url: "/search/"
+      weight: 40
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+caches:
+  images:
+    dir: ":cacheDir/images"
