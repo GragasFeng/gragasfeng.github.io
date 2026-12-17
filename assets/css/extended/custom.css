@@ -409,14 +409,28 @@
     color: #ffffff;
 }
 
-/* 行内代码：适配浅色与深色模式 */
+/* =========================
+   行内代码 Inline Code
+   ========================= */
+
+/* 浅色模式 */
 .post-content :not(pre) > code {
-    background: var(--code-bg);
-    color: var(--primary);
-    padding: 2px 5px;
-    border-radius: 4px;
+    color: #3369b0;
+    background-color: #edf2f9;
+    border: 1px solid #dce5f2;
+    padding: 2px 6px;
+    border-radius: 5px;
     font-family: "JetBrains Mono", Menlo, monospace;
     font-size: 0.88em;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+/* 深色模式 */
+[data-theme="dark"] .post-content :not(pre) > code {
+    color: #82aaff;
+    background-color: #2b303b;
+    border-color: #383f4c;
 }
 
 /* 手机端代码块 */
