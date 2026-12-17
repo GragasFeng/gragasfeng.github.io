@@ -11,6 +11,10 @@ params:
   ShowBreadCrumbs: true
   ShowCodeCopyButtons: true
   ShowToc: true
+  assets:
+    favicon: "/images/GragasFeng.png"
+    favicon16x16: "/images/GragasFeng.png"
+    favicon32x32: "/images/GragasFeng.png"
 
   profileMode:
     enabled: true
