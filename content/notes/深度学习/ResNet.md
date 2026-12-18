@@ -9,7 +9,7 @@ TocOpen: true
 ---
 
 
-<aside class = "note">
+<aside class = "tip">
 ** 卷积核决定如何提取特征，He 初始化决定这些权重从什么尺度开始学习，残差连接让深层网络更容易保留和修正已有特征。 **
 </aside>
 
